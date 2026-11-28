@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Almotasem Bellah Glal - Portfolio Previews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Anton&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0c;--fg:#f4f4f5;--muted:#a1a1aa;--line:rgba(255,255,255,.12)}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;min-height:100vh;padding:clamp(24px,6vw,72px) clamp(20px,5vw,64px);-webkit-font-smoothing:antialiased}
+header{max-width:1180px;margin:0 auto 40px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.02;letter-spacing:-.02em;font-weight:800}
+h1 span{display:block;font-weight:300;color:var(--muted);font-size:clamp(15px,2vw,20px);letter-spacing:0;margin-top:14px;max-width:52ch;line-height:1.5}
+.grid{max-width:1180px;margin:0 auto;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+a.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:26px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:inherit;overflow:hidden;background:#111114;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+a.card:hover{transform:translateY(-6px)}
+a.card .num{font-family:Anton,sans-serif;font-size:56px;line-height:1;opacity:.22}
+a.card h2{font-size:24px;letter-spacing:-.01em;margin-bottom:8px}
+a.card p{color:var(--muted);font-size:14px;line-height:1.55}
+a.card .go{margin-top:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+.c1{border-color:rgba(229,57,53,.35)}
+.c1:hover{border-color:#e53935;box-shadow:0 24px 60px -30px rgba(229,57,53,.8)}
+.c1 .num,.c1 .go{color:#ff5a52}
+.c2:hover{border-color:#d4d4d8;box-shadow:0 24px 60px -30px rgba(212,212,216,.6)}
+.c2 .num,.c2 .go{color:#e4e4e7}
+.c3{border-color:rgba(158,240,26,.3)}
+.c3:hover{border-color:#9ef01a;box-shadow:0 24px 60px -30px rgba(158,240,26,.7)}
+.c3 .num,.c3 .go{color:#9ef01a}
+.swatch{position:absolute;inset:auto -40px -40px auto;width:180px;height:180px;border-radius:50%;filter:blur(48px);opacity:.35}
+.c1 .swatch{background:#e53935}.c2 .swatch{background:#8a8a93}.c3 .swatch{background:#9ef01a}
+footer{max-width:1180px;margin:44px auto 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:22px}
+footer b{color:var(--fg);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Portfolio previews &middot; pick one</div>
+  <h1>Almotasem Bellah Glal<span>Three directions built from your real projects and bio. Each one has full English / Arabic switching, light and dark mode, and its own animations.</span></h1>
+</header>
+<main class="grid">
+  <a class="card c1" href="preview-1-red-noir.html">
+    <div class="num">01</div>
+    <div><h2>Red Noir</h2><p>Editorial red and black, huge condensed type, ID-card hero with QR, scrolling marquee.</p></div>
+    <div class="go">Open preview &rarr;</div>
+    <div class="swatch"></div>
+  </a>
+  <a class="card c2" href="preview-2-black-silver.html">
+    <div class="num">02</div>
+    <div><h2>Black &amp; Silver</h2><p>Monochrome and calm. 3D silver orb, two-tone name, timeline, project grid.</p></div>
+    <div class="go">Open preview &rarr;</div>
+    <div class="swatch"></div>
+  </a>
+  <a class="card c3" href="preview-3-green.html">
+    <div class="num">03</div>
+    <div><h2>Neon Green</h2><p>Near-black with a green glow, rotating badge, photo hanging from a string, stat counters.</p></div>
+    <div class="go">Open preview &rarr;</div>
+    <div class="swatch"></div>
+  </a>
+</main>
+<footer>
+  <b>Note:</b> the live portfolio at almotasembellahglal.github.io is unchanged. Nothing goes live there until you pick a direction.<br>
+  Best viewed on a phone or a desktop browser &mdash; tap the language toggle (EN / AR) and the theme switch inside each preview.
+</footer>
+</body>
+</html>
