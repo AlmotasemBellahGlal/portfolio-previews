@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almotasem Bellah Glal — .NET Backend Developer</title>
+<meta name="description" content="Almotasem Bellah Glal, junior .NET backend developer in Giza, Egypt. ASP.NET Core APIs, authentication, EF Core, SQL Server, PostgreSQL and grounded AI features.">
+<meta name="theme-color" content="#060606">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060606'/%3E%3Ctext x='32' y='44' font-size='25' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E">
+<style>*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#060606; --bg-soft:#0a0a0a; --fg:#f6f6f6; --muted:#9b9b9b; --dim:#6d6d6d;
+  --line:rgba(255,255,255,.13); --line-soft:rgba(255,255,255,.07);
+  --card:rgba(255,255,255,.032); --card-hi:rgba(255,255,255,.06);
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --silver:linear-gradient(180deg,#ffffff 0%,#d8d8d8 32%,#8e8e8e 52%,#efefef 70%,#a9a9a9 100%);
+  --r:18px; --maxw:1240px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="light"]{
+  --bg:#f5f5f3; --bg-soft:#ffffff; --fg:#0a0a0a; --muted:#5d5d5d; --dim:#8a8a8a;
+  --line:rgba(0,0,0,.14); --line-soft:rgba(0,0,0,.07);
+  --card:rgba(0,0,0,.022); --card-hi:rgba(0,0,0,.05);
+  --silver:linear-gradient(180deg,#1a1a1a 0%,#3d3d3d 32%,#7a7a7a 52%,#2a2a2a 70%,#555 100%);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans);
+  font-weight:400; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  transition:background .5s var(--ease), color .5s var(--ease);
+}
+svg{direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .en{display:none!important}
+html:not([lang="ar"]) .ar{display:none!important}
+html[lang="ar"] body{font-family:'Cairo',var(--sans);font-weight:400}
+html[dir="rtl"] .bigtitle,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.noise{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+html[data-theme="light"] .noise{opacity:.14;mix-blend-mode:multiply}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:transparent}
+.progress i{display:block;height:100%;width:0;background:var(--fg);transform-origin:0 50%}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;
+  padding:22px clamp(18px,4vw,54px);transition:padding .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);
+  border-bottom:1px solid transparent}
+.nav.stuck{padding:14px clamp(18px,4vw,54px);background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--line-soft)}
+.brand{font-weight:800;font-size:19px;letter-spacing:.02em;display:flex;align-items:baseline;gap:2px}
+.brand span{color:var(--dim);font-weight:400;margin-inline-start:2px}
+.navlinks{display:flex;gap:30px;margin-inline-start:auto}
+.navlinks a{position:relative;font-size:13.5px;color:var(--muted);letter-spacing:.01em;transition:color .3s}
+.navlinks a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.navlinks a:hover,.navlinks a.active{color:var(--fg)}
+.navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1)}
+.navact{display:flex;align-items:center;gap:10px;margin-inline-start:26px}
+.iconbtn,.pillbtn{background:transparent;border:1px solid var(--line);color:var(--fg);cursor:pointer;
+  height:36px;border-radius:999px;display:grid;place-items:center;transition:.3s var(--ease)}
+.iconbtn{width:36px}
+.iconbtn svg{width:16px;height:16px}
+.pillbtn{width:44px;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.iconbtn:hover,.pillbtn:hover{background:var(--card-hi);border-color:var(--fg)}
+html[data-theme="dark"] .ic-sun{display:none}
+html[data-theme="light"] .ic-moon{display:none}
+.resumebtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;
+  background:var(--fg);color:var(--bg);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:.35s var(--ease)}
+.resumebtn .arr{font-size:13px;transition:transform .35s var(--ease)}
+.resumebtn:hover .arr{transform:translate(2px,-2px)}
+.burger{display:none;background:none;border:0;width:38px;height:36px;cursor:pointer}
+.burger i{display:block;height:1px;background:var(--fg);margin:6px 4px;transition:.3s var(--ease)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px clamp(18px,4vw,54px) 60px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-20% -10% auto -10%;height:120%;pointer-events:none;
+  background:radial-gradient(60% 55% at 72% 40%,rgba(255,255,255,.10),transparent 70%),
+             radial-gradient(40% 40% at 20% 80%,rgba(255,255,255,.05),transparent 70%)}
+html[data-theme="light"] .hero::before{background:radial-gradient(60% 55% at 72% 40%,rgba(0,0,0,.07),transparent 70%),radial-gradient(40% 40% at 20% 80%,rgba(0,0,0,.04),transparent 70%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;max-width:var(--maxw);margin:0 auto;width:100%}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 11px;border:1px solid var(--line);border-radius:999px;
+  font-size:12.5px;color:var(--muted);letter-spacing:.01em;background:var(--card)}
+.avail .dot{width:6px;height:6px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 0 rgba(55,214,122,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(55,214,122,.55)}70%{box-shadow:0 0 0 9px rgba(55,214,122,0)}100%{box-shadow:0 0 0 0 rgba(55,214,122,0)}}
+.bigtitle{margin:22px 0 0;display:flex;flex-direction:column;line-height:.86;letter-spacing:-.045em}
+.bigtitle .thin{font-weight:200;font-size:clamp(44px,7.6vw,104px);color:var(--fg)}
+.bigtitle .bold{font-weight:800;font-size:clamp(44px,7.6vw,104px);background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 24px rgba(255,255,255,.10))}
+html[data-theme="light"] .bigtitle .bold{filter:none}
+.role{display:flex;align-items:center;gap:14px;margin:26px 0 0;color:var(--muted);flex-wrap:wrap}
+.role .mono{color:var(--fg);font-size:11.5px}
+.role .sep{width:26px;height:1px;background:var(--line)}
+.role .loc{color:var(--dim)}
+.lead{margin:18px 0 0;max-width:52ch;color:var(--muted);font-size:16.5px;line-height:1.72}
+.cta{display:flex;gap:12px;margin:32px 0 0;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;white-space:nowrap;
+  font-size:14px;font-weight:600;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;overflow:hidden;transition:.4s var(--ease)}
+.btn svg{width:17px;height:17px;transition:transform .4s var(--ease)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+html[data-theme="light"] .btn.solid:hover{box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.btn.solid:hover svg{transform:translateX(4px)}
+.btn.outline{border-color:var(--line);color:var(--fg);background:transparent}
+.btn.outline:hover{border-color:var(--fg);background:var(--card-hi);transform:translateY(-2px)}
+.btn.sm{height:44px;padding:0 20px;font-size:13px}
+.btn.wide{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}
+.chips span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line-soft);border-radius:8px;padding:7px 11px;background:var(--card);transition:.3s}
+.chips span:hover{color:var(--fg);border-color:var(--line);transform:translateY(-2px)}
+
+/* ORB */
+.hero-right{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.orb-wrap{position:relative;width:min(430px,86%);aspect-ratio:1;display:grid;place-items:center}
+.orb-glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.20),rgba(255,255,255,.04) 45%,transparent 70%);filter:blur(14px);animation:breathe 6s ease-in-out infinite}
+html[data-theme="light"] .orb-glow{background:radial-gradient(circle,rgba(0,0,0,.14),rgba(0,0,0,.04) 45%,transparent 70%)}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+.orb{position:relative;width:74%;aspect-ratio:1;transform-style:preserve-3d;perspective:900px;animation:orbFloat 9s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translateY(-8px) rotate(-2deg)}50%{transform:translateY(10px) rotate(2deg)}}
+.ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 20deg,#ffffff,#9a9a9a 18%,#2a2a2a 32%,#f2f2f2 48%,#7d7d7d 62%,#1c1c1c 78%,#ffffff 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+html[data-theme="light"] .ring{background:conic-gradient(from 20deg,#3a3a3a,#b9b9b9 18%,#f7f7f7 32%,#565656 48%,#cfcfcf 62%,#8a8a8a 78%,#2b2b2b 100%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.r1{transform:rotateX(74deg) rotateZ(0deg);animation:spinA 14s linear infinite}
+.r2{transform:rotateY(72deg) rotateZ(10deg);animation:spinB 18s linear infinite}
+.r3{inset:12%;transform:rotateX(30deg) rotateY(46deg);animation:spinC 11s linear infinite;opacity:.9}
+@keyframes spinA{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes spinB{from{transform:rotateY(72deg) rotateZ(10deg)}to{transform:rotateY(72deg) rotateZ(370deg)}}
+@keyframes spinC{from{transform:rotateX(30deg) rotateY(46deg) rotateZ(0)}to{transform:rotateX(30deg) rotateY(46deg) rotateZ(-360deg)}}
+.sphere{position:absolute;inset:26%;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#ffffff 0%,#e9e9e9 12%,#b4b4b4 32%,#6a6a6a 52%,#2a2a2a 74%,#0b0b0b 100%);
+  box-shadow:inset -12px -18px 40px rgba(0,0,0,.75),0 26px 60px rgba(0,0,0,.55)}
+html[data-theme="light"] .sphere{background:radial-gradient(circle at 32% 26%,#ffffff 0%,#f0f0f0 14%,#c9c9c9 34%,#8f8f8f 56%,#5b5b5b 76%,#2f2f2f 100%);box-shadow:inset -12px -18px 40px rgba(0,0,0,.35),0 22px 44px rgba(0,0,0,.2)}
+.spec{position:absolute;inset:26%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.95),rgba(255,255,255,.18) 22%,transparent 42%);
+  animation:specMove 7s ease-in-out infinite}
+@keyframes specMove{0%,100%{opacity:.85;transform:translate(-2%,-2%)}50%{opacity:1;transform:translate(3%,3%)}}
+.orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--fg);opacity:.65}
+.o1{animation:orbit1 12s linear infinite}
+.o2{width:5px;height:5px;animation:orbit2 16s linear infinite reverse;opacity:.4}
+@keyframes orbit1{from{transform:rotate(0) translateX(150px) rotate(0)}to{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
+@keyframes orbit2{from{transform:rotate(0) translateX(120px) rotate(0)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+.orb-shadow{position:absolute;bottom:2%;width:46%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(9px)}
+html[data-theme="light"] .orb-shadow{background:radial-gradient(ellipse,rgba(0,0,0,.22),transparent 70%)}
+.orb-tag{color:var(--dim);font-size:10px}
+.orb-tag span{opacity:.5;margin:0 6px}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--dim)}
+.scrollhint i{width:1px;height:38px;background:linear-gradient(var(--fg),transparent);animation:drop 2.2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE */
+.marquee{overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:16px 0;background:var(--bg-soft)}
+.marquee-track{display:flex;align-items:center;gap:26px;width:max-content;animation:slide 34s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+.marquee b{color:var(--dim);font-size:8px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{max-width:var(--maxw);margin:0 auto;padding:clamp(80px,10vw,132px) clamp(18px,4vw,54px)}
+.sec.tight{padding-top:clamp(60px,7vw,92px)}
+.sechead{display:flex;align-items:center;gap:18px;margin-bottom:clamp(36px,4.4vw,60px)}
+.sechead .num{color:var(--dim);font-size:11px}
+.sechead h2{margin:0;font-size:clamp(28px,3.6vw,46px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.sechead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-inline-start:14px}
+.h3{font-size:clamp(19px,2.1vw,25px);line-height:1.42;font-weight:300;letter-spacing:-.015em;color:var(--fg);margin:0 0 20px}
+.muted{color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:clamp(32px,5vw,74px);align-items:start}
+.about-copy p{color:var(--muted);margin:0 0 16px;font-size:15.5px;line-height:1.75}
+.about-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.info-table{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.info-table .row{display:flex;gap:18px;padding:15px 20px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.info-table .row:last-child{border-bottom:0}
+.info-table .k{flex:0 0 96px;color:var(--dim);font-size:10px}
+.info-table .v{color:var(--fg);font-size:14px;line-height:1.5}
+.info-table .v a{border-bottom:1px solid var(--line)}
+.info-table .v a:hover{border-color:var(--fg)}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{position:relative;padding:26px 22px 24px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--card);overflow:hidden;transition:.5s var(--ease)}
+.feat::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.09),transparent 60%);opacity:0;transition:opacity .5s}
+.feat:hover{transform:translateY(-4px);border-color:var(--line);background:var(--card-hi)}
+.feat:hover::after{opacity:1}
+.ficon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);margin-bottom:18px;color:var(--fg)}
+.ficon svg{width:19px;height:19px}
+.feat h3{margin:0 0 9px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.66}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill{padding:22px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--card);transition:.45s var(--ease)}
+.skill:hover{border-color:var(--line);background:var(--card-hi);transform:translateY(-3px)}
+.skill h4{margin:0 0 14px;color:var(--dim);font-size:10px}
+.skill ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.skill li{font-size:13.5px;color:var(--fg);opacity:.9;display:flex;align-items:center;gap:9px}
+.skill li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+
+/* TIMELINE */
+.timeline{position:relative;display:flex;flex-direction:column;gap:16px;padding-inline-start:26px}
+.timeline::before{content:'';position:absolute;inset-block:8px;inset-inline-start:0;width:1px;background:linear-gradient(var(--line),var(--line-soft))}
+.tl-item{position:relative;display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:start}
+.tl-item::before{content:'';position:absolute;inset-inline-start:-30px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--fg)}
+.tl-date{color:var(--dim);font-size:10.5px;padding-top:22px}
+.tl-card{border:1px solid var(--line-soft);border-radius:var(--r);padding:22px 24px;background:var(--card);transition:.45s var(--ease)}
+.tl-card:hover{border-color:var(--line);background:var(--card-hi)}
+.tl-card h3{margin:0 0 6px;font-size:17px;font-weight:600}
+.tl-where{color:var(--dim);font-size:9.5px;margin-bottom:12px}
+.tl-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.68}
+.tl-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.tl-tags span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-soft);border-radius:7px;padding:5px 9px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proj{border:1px solid var(--line-soft);border-radius:calc(var(--r) + 4px);background:var(--card);overflow:hidden;transition:.5s var(--ease);display:flex;flex-direction:column}
+.proj:hover{border-color:var(--line);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+html[data-theme="light"] .proj:hover{box-shadow:0 20px 44px rgba(0,0,0,.10)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line-soft);background:#0d0d0d}
+html[data-theme="light"] .thumb{background:#111}
+.thumb-bg{position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 20% 0%,rgba(255,255,255,.14),transparent 60%),
+  linear-gradient(160deg,#161616,#0a0a0a 70%)}
+.thumb .art{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}
+.proj:hover .thumb .art{transform:scale(1.035)}
+.thumb-tag{position:absolute;bottom:12px;left:14px;font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase}
+html[dir="rtl"] .thumb-tag{left:auto;right:14px}
+.proj-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.proj-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.proj-top h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.proj-top .status{font-size:9px;color:var(--dim);letter-spacing:.14em;white-space:nowrap}
+.proj-sub{margin:6px 0 12px;color:var(--dim);font-size:13px}
+.proj-desc{margin:0 0 16px;color:var(--muted);font-size:13.8px;line-height:1.68;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line-soft);border-radius:6px;padding:4px 8px}
+.proj-links{display:flex;gap:8px;flex-wrap:wrap}
+.linkbtn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);
+  font-size:12.5px;font-weight:500;color:var(--fg);transition:.35s var(--ease)}
+.linkbtn svg{width:15px;height:15px}
+.linkbtn:hover{background:var(--card-hi);border-color:var(--fg);transform:translateY(-1px)}
+.linkbtn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.linkbtn.solid:hover{opacity:.88}
+
+/* CONTACT */
+.contact{border-top:1px solid var(--line-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.bigmail{display:inline-block;margin:6px 0 22px;font-size:clamp(17px,2vw,23px);font-weight:300;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding-bottom:4px;transition:.3s}
+.bigmail:hover{border-color:var(--fg);color:var(--fg)}
+.socials{display:flex;gap:10px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.35s var(--ease)}
+.socials a svg{width:17px;height:17px}
+.socials a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg);transform:translateY(-3px)}
+.cform{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);padding:clamp(20px,2.6vw,30px);background:var(--card);display:flex;flex-direction:column;gap:14px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform label{display:flex;flex-direction:column;gap:8px}
+.cform label .mono{font-size:9.5px;color:var(--dim)}
+.cform input,.cform textarea{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:11px;padding:13px 14px;
+  color:var(--fg);font-family:inherit;font-size:14px;outline:none;transition:.3s;resize:vertical}
+.cform input::placeholder,.cform textarea::placeholder{color:var(--dim)}
+.cform input:focus,.cform textarea:focus{border-color:var(--fg);background:var(--card-hi)}
+.fnote{margin:0;font-size:9.5px;color:var(--dim);letter-spacing:.06em;text-align:center}
+.foot{max-width:var(--maxw);margin:0 auto;padding:26px clamp(18px,4vw,54px) 40px;display:flex;justify-content:space-between;gap:16px;
+  border-top:1px solid var(--line-soft);color:var(--dim);flex-wrap:wrap}
+.foot .mono{font-size:9.5px;color:var(--dim)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.orb,.ring,.spec,.marquee-track,.orbit-dot,.orb-glow{animation:none!important}}
+
+/* RESPONSIVE */
+@media (max-width:1080px){
+  .feat-grid,.skill-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-right{order:-1}
+  .orb-wrap{width:min(320px,60%)}
+  .bigtitle .thin,.bigtitle .bold{font-size:clamp(40px,9vw,78px)}
+}
+@media (max-width:860px){
+  .navlinks{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(20px);
+    flex-direction:column;justify-content:center;align-items:center;gap:26px;margin:0;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:40}
+  .navlinks.open{opacity:1;pointer-events:auto}
+  .navlinks a{font-size:22px;color:var(--fg)}
+  .burger{display:block;z-index:60}
+  .burger.x i:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .burger.x i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .navact{margin-inline-start:auto;gap:8px}
+  .resumebtn{display:none}
+  .hero-right{order:0}
+  .orb-wrap{width:min(280px,72%)}
+  .about-grid,.contact-grid,.proj-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:10px}
+  .tl-date{padding-top:0}
+  .tl-item::before{top:6px}
+  .info-table .k{flex:0 0 78px}
+}
+@media (max-width:560px){
+  .feat-grid,.skill-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .bigtitle .thin,.bigtitle .bold{font-size:clamp(38px,12vw,58px)}
+  .lead{font-size:15px}
+  .cta .btn{flex:1}
+  .scrollhint{display:none}
+  .sechead{gap:12px}
+  .foot{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="progress"><i id="bar"></i></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Home">AG<span>/</span></a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#about"><span class="en">About</span><span class="ar">عني</span></a>
+    <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
+    <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرة</span></a>
+    <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+  </nav>
+  <div class="navact">
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle theme">
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
+    <button class="pillbtn" id="langBtn" type="button" aria-label="Switch language">AR</button>
+    <a class="resumebtn" id="cvBtn" href="#"><span class="en">Resume</span><span class="ar">السيرة</span><span class="arr">↗</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="avail rv"><span class="dot"></span><span class="en">Available for junior .NET backend roles</span><span class="ar">متاح لفرص .NET Backend للمبتدئين</span></div>
+      <h1 class="bigtitle">
+        <span class="thin rv d1">Almotasem</span>
+        <span class="bold rv d2">Bellah Glal</span>
+      </h1>
+      <div class="role rv d3"><span class="mono en">.NET BACKEND DEVELOPER</span><span class="mono ar" dir="ltr">.NET Backend Developer</span><span class="sep"></span><span class="mono loc">GIZA, EG</span></div>
+      <p class="lead rv d4">
+        <span class="en">I build the parts of a system that must not break: tokens that expire safely, jobs that survive a crash, and AI output a human approves before anything happens.</span>
+        <span class="ar">أبني الأجزاء في النظام اللي مينفعش تقع: توكنات بتتجدد بأمان، وظائف بتكمل بعد أي انهيار، ومخرجات ذكاء اصطناعي مش بتتنفذ غير بعد موافقة إنسان.</span>
+      </p>
+      <div class="cta rv d5">
+        <a class="btn solid" href="#projects"><span class="en">View Projects</span><span class="ar">شوف المشاريع</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn outline" href="#contact"><span class="en">Get in Touch</span><span class="ar">كلمني</span></a>
+      </div>
+      <div class="chips rv d6">
+        <span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>PostgreSQL</span><span>MediatR</span><span>Angular</span>
+      </div>
+    </div>
+    <div class="hero-right rv d2">
+      <div class="orb-wrap">
+        <div class="orb-glow"></div>
+        <div class="orb">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="sphere"></div>
+          <div class="spec"></div>
+        </div>
+        <div class="orbit-dot o1"></div>
+        <div class="orbit-dot o2"></div>
+        <div class="orb-shadow"></div>
+      </div>
+      <div class="orb-tag mono">CLEAN ARCHITECTURE <span>·</span> 4 LAYERS</div>
+    </div>
+  </div>
+  <div class="scrollhint"><span class="mono">SCROLL</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>ASP.NET CORE</span><b>◆</b><span>EF CORE</span><b>◆</b><span>SQL SERVER</span><b>◆</b><span>POSTGRESQL + PGVECTOR</span><b>◆</b><span>CQRS</span><b>◆</b><span>JWT</span><b>◆</b><span>ANGULAR</span><b>◆</b><span>DYNAMICS 365</span><b>◆</b>
+    <span>ASP.NET CORE</span><b>◆</b><span>EF CORE</span><b>◆</b><span>SQL SERVER</span><b>◆</b><span>POSTGRESQL + PGVECTOR</span><b>◆</b><span>CQRS</span><b>◆</b><span>JWT</span><b>◆</b><span>ANGULAR</span><b>◆</b><span>DYNAMICS 365</span><b>◆</b>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sechead rv"><span class="num mono">01</span><h2><span class="en">About</span><span class="ar">عني</span></h2><i class="rule"></i></div>
+  <div class="about-grid">
+    <div class="about-copy rv">
+      <p class="h3"><span class="en">Civil engineering taught me to ask what carries the load. Backend work is the same question, in code.</span><span class="ar">الهندسة المدنية علمتني أسأل: مين اللي شايل الحمل؟ والـ Backend نفس السؤال، بس في الكود.</span></p>
+      <p><span class="en">I'm a junior .NET backend developer based in Giza, Egypt. I finished a BSc in Civil Engineering at Beni-Suef University in 2025, then moved fully into software: a 9-month professional diploma at ITI in Smart Village, on the Professional Development and BI-Infused CRM track.</span><span class="ar">أنا مطور .NET Backend مبتدئ من الجيزة، مصر. خلصت بكالوريوس هندسة مدنية من جامعة بني سويف 2025، وبعدها دخلت البرمجة بشكل كامل: دبلومة 9 شهور في معهد ITI بمدينة المعرفة، مسار Professional Development وBI-Infused CRM.</span></p>
+      <p><span class="en">My work sits in ASP.NET Core Web API, EF Core and SQL Server or PostgreSQL. I care about the unglamorous parts: refresh tokens that rotate, background jobs that replay safely after a crash, and AI features that stay behind a human decision.</span><span class="ar">شغلي في ASP.NET Core Web API وEF Core مع SQL Server أو PostgreSQL. بيهمني الجزء اللي محدش بيشوفه: توكنات بتتجدد، وظائف خلفية بتكمل بأمان بعد أي انقطاع، وميزات ذكاء اصطناعي واقفة ورا قرار إنسان.</span></p>
+      <div class="about-actions">
+        <a class="btn solid sm" id="cvBtn2" href="#"><span class="en">Download CV</span><span class="ar">تحميل السيرة</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M6 12l6 6 6-6M5 20h14"/></svg></a>
+        <a class="btn outline sm" href="mailto:almotasembellahglal@gmail.com">almotasembellahglal@gmail.com</a>
+      </div>
+    </div>
+    <div class="info-table rv d1">
+      <div class="row"><span class="k mono"><span class="en">Name</span><span class="ar">الاسم</span></span><span class="v">Almotasem Bellah Glal</span></div>
+      <div class="row"><span class="k mono"><span class="en">Role</span><span class="ar">المسمى</span></span><span class="v"><span class="en">.NET Backend Developer</span><span class="ar">مطور .NET Backend</span></span></div>
+      <div class="row"><span class="k mono"><span class="en">Location</span><span class="ar">المكان</span></span><span class="v"><span class="en">Giza, Egypt</span><span class="ar">الجيزة، مصر</span></span></div>
+      <div class="row"><span class="k mono"><span class="en">Email</span><span class="ar">الإيميل</span></span><span class="v"><a href="mailto:almotasembellahglal@gmail.com">almotasembellahglal@gmail.com</a></span></div>
+      <div class="row"><span class="k mono"><span class="en">Languages</span><span class="ar">اللغات</span></span><span class="v"><span class="en">Arabic (native), English (advanced)</span><span class="ar">عربي (أصلي)، إنجليزي (متقدم)</span></span></div>
+      <div class="row"><span class="k mono"><span class="en">Open to</span><span class="ar">متاح لـ</span></span><span class="v"><span class="en">.NET backend and Dynamics 365 roles</span><span class="ar">وظائف .NET Backend وDynamics 365</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec tight" id="how">
+  <div class="sechead rv"><span class="num mono">02</span><h2><span class="en">How I work</span><span class="ar">طريقة شغلي</span></h2><i class="rule"></i></div>
+  <div class="feat-grid">
+    <article class="feat rv">
+      <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12M3 16.5 12 21l9-4.5"/></svg></div>
+      <h3><span class="en">Clean Architecture</span><span class="ar">Clean Architecture</span></h3>
+      <p><span class="en">Domain, Application, Infrastructure, API. Dependencies point inward, so swapping the database never reaches the model.</span><span class="ar">أربع طبقات: Domain وApplication وInfrastructure وAPI. الاعتماديات للداخل، فتغيير قاعدة البيانات مبيوصلش للـ Domain.</span></p>
+    </article>
+    <article class="feat rv d1">
+      <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg></div>
+      <h3><span class="en">Auth that holds</span><span class="ar">مصادقة محكمة</span></h3>
+      <p><span class="en">JWT access and refresh tokens with registration, login, refresh, logout, email verification and password recovery.</span><span class="ar">توكنات وصول وتحديث JWT، مع تسجيل ودخول وتجديد وخروج، وتأكيد إيميل واستعادة كلمة مرور.</span></p>
+    </article>
+    <article class="feat rv d2">
+      <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+      <h3><span class="en">Jobs that survive</span><span class="ar">وظائف بتكمل</span></h3>
+      <p><span class="en">Long AI diagnosis jobs run in a background Worker with leases, progress events and safe replay. A crash neither loses nor duplicates work.</span><span class="ar">مهام التشخيص الطويلة بتشتغل في Worker خلفي بعقود (leases) وأحداث تقدم وإعادة تشغيل آمنة. الانهيار مبيضيعش الشغل ومبيكررهوش.</span></p>
+    </article>
+    <article class="feat rv d3">
+      <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v6c0 4.4-3 7.5-7 9-4-1.5-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3><span class="en">Human in the loop</span><span class="ar">قرار بشري</span></h3>
+      <p><span class="en">LLM output never dispatches on its own. Deterministic safety checks, human approval and idempotent dispatch reservations come first.</span><span class="ar">مخرجات الموديل مش بتتنفذ لوحدها: فحوصات أمان حتمية وموافقة إنسان وحجز إرسال idempotent الأول.</span></p>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sechead rv"><span class="num mono">03</span><h2><span class="en">Skills &amp; Expertise</span><span class="ar">المهارات والخبرات</span></h2><i class="rule"></i></div>
+  <div class="skill-grid">
+    <div class="skill rv"><h4 class="mono">BACKEND</h4><ul><li>C#</li><li>ASP.NET Core Web API</li><li>EF Core</li><li>LINQ</li><li>MediatR</li><li>ASP.NET MVC</li></ul></div>
+    <div class="skill rv d1"><h4 class="mono">DATA</h4><ul><li>SQL Server</li><li>T-SQL</li><li>PostgreSQL</li><li>pgvector</li></ul></div>
+    <div class="skill rv d2"><h4 class="mono">ARCHITECTURE</h4><ul><li>Clean Architecture</li><li>CQRS</li><li>SOLID</li><li>Repository Pattern</li><li>Design Patterns</li></ul></div>
+    <div class="skill rv d3"><h4 class="mono">SECURITY</h4><ul><li>JWT access &amp; refresh tokens</li><li>Role-based authorization</li></ul></div>
+    <div class="skill rv"><h4 class="mono">TESTING &amp; TOOLS</h4><ul><li>xUnit</li><li>GitHub Actions CI</li><li>Git / GitHub</li><li>Postman</li><li>Swagger</li></ul></div>
+    <div class="skill rv d1"><h4 class="mono">CRM</h4><ul><li>Dynamics 365</li><li>Power Platform</li><li>Dataverse</li><li>Power Automate</li></ul></div>
+    <div class="skill rv d2"><h4 class="mono">AI</h4><ul><li>LLM APIs</li><li>RAG</li><li>Vector search</li><li>OpenAI</li><li>Ollama</li></ul></div>
+    <div class="skill rv d3"><h4 class="mono">FRONTEND</h4><ul><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sechead rv"><span class="num mono">04</span><h2><span class="en">Experience &amp; Education</span><span class="ar">الخبرة والتعليم</span></h2><i class="rule"></i></div>
+  <div class="timeline">
+    <div class="tl-item rv">
+      <div class="tl-date mono"><span class="en">NOW</span><span class="ar">الآن</span></div>
+      <div class="tl-card">
+        <h3><span class="en">Looking for a first .NET role</span><span class="ar">باحث عن أول فرصة .NET</span></h3>
+        <div class="tl-where mono">BACKEND APIS · DYNAMICS 365 · POWER PLATFORM</div>
+        <p><span class="en">Building APIs in ASP.NET Core, and taking the CRM side seriously: Dynamics 365, Dataverse and Power Automate.</span><span class="ar">ببني APIs بـ ASP.NET Core، وباخد جانب الـ CRM بجدية: Dynamics 365 وDataverse وPower Automate.</span></p>
+      </div>
+    </div>
+    <div class="tl-item rv d1">
+      <div class="tl-date mono">OCT 2025 — AUG 2026</div>
+      <div class="tl-card">
+        <h3><span class="en">ITI 9-Month Professional Diploma</span><span class="ar">دبلومة ITI المهنية 9 شهور</span></h3>
+        <div class="tl-where mono">INFORMATION TECHNOLOGY INSTITUTE · SMART VILLAGE</div>
+        <p><span class="en">Professional Development and BI-Infused CRM track. Where the .NET work became a full stack of habits: layered code, tests, CI, and CRM.</span><span class="ar">مسار Professional Development وBI-Infused CRM. هنا شغل .NET بقى عادات كاملة: كود بطبقات، اختبارات، CI، وCRM.</span></p>
+        <div class="tl-tags"><span>Dynamics 365</span><span>Power Platform</span><span>Dataverse</span><span>Power Automate</span></div>
+      </div>
+    </div>
+    <div class="tl-item rv d2">
+      <div class="tl-date mono">SEPT 2020 — JUNE 2025</div>
+      <div class="tl-card">
+        <h3><span class="en">BSc, Civil Engineering</span><span class="ar">بكالوريوس هندسة مدنية</span></h3>
+        <div class="tl-where mono">BENI-SUEF UNIVERSITY</div>
+        <p><span class="en">Structures taught me to ask what carries the load, and what happens when it fails. That question followed me into software.</span><span class="ar">المنشآت علمتني أسأل مين شايل الحمل وإيه اللي يحصل لو فشل. السؤال ده جيه معايا للبرمجة.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sechead rv"><span class="num mono">05</span><h2><span class="en">Selected Projects</span><span class="ar">مشاريع مختارة</span></h2><i class="rule"></i></div>
+  <div class="proj-grid">
+
+    <article class="proj rv">
+      <div class="thumb">
+        <div class="thumb-bg"></div>
+        <svg class="art" viewBox="0 0 400 220" fill="none">
+          <g stroke="rgba(255,255,255,.55)" stroke-width="1.2">
+            <rect x="40" y="34" width="320" height="34" rx="8"/><rect x="40" y="80" width="320" height="34" rx="8"/>
+            <rect x="40" y="126" width="320" height="34" rx="8"/><rect x="40" y="172" width="320" height="20" rx="8"/>
+          </g>
+          <g fill="rgba(255,255,255,.9)" font-family="monospace" font-size="11">
+            <text x="56" y="56">API  ·  ASP.NET Core Web API</text>
+            <text x="56" y="102">APPLICATION  ·  CQRS + MediatR</text>
+            <text x="56" y="148">DOMAIN  ·  stores, customers, surplus food</text>
+            <text x="56" y="187">INFRASTRUCTURE  ·  EF Core + SQL Server</text>
+          </g>
+          <g stroke="rgba(255,255,255,.35)" stroke-width="1.2"><path d="M200 68v10M200 114v10M200 160v10"/></g>
+        </svg>
+        <span class="thumb-tag mono">POST /api/auth/refresh · 200</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><h3>FoodLoop</h3><span class="mono status">TEAM · BACKEND</span></div>
+        <p class="proj-sub"><span class="en">Food waste reduction platform</span><span class="ar">منصة لتقليل هدر الطعام</span></p>
+        <p class="proj-desc"><span class="en">Stores throw away surplus food customers would buy at a discount. I built the REST APIs across Domain, Application, Infrastructure and API, and the JWT access and refresh token flow.</span><span class="ar">المتاجر بترمي فائض طعام ممكن يتاع بخصم. عملت الـ REST APIs في الطبقات الأربعة، ونظام JWT للوصول والتجديد.</span></p>
+        <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>MediatR</span><span>xUnit</span></div>
+        <div class="proj-links">
+          <a class="linkbtn" href="https://github.com/FoodLoopPlatform/server" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj rv d1">
+      <div class="thumb">
+        <div class="thumb-bg"></div>
+        <svg class="art" viewBox="0 0 400 220" fill="none">
+          <rect x="30" y="30" width="150" height="34" rx="17" fill="rgba(255,255,255,.10)"/>
+          <rect x="220" y="30" width="150" height="34" rx="17" fill="rgba(255,255,255,.10)"/>
+          <rect x="52" y="86" width="318" height="104" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.3)"/>
+          <g fill="rgba(255,255,255,.75)" font-family="monospace" font-size="10">
+            <text x="68" y="108">[1] manual p.42 — torque spec</text>
+            <text x="68" y="126">[2] manual p.77 — lockout procedure</text>
+            <text x="68" y="144">[3] work order #1183 — same fault</text>
+          </g>
+          <path d="M100 47h30M290 47h30" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
+          <circle cx="105" cy="47" r="3" fill="#fff"/><circle cx="295" cy="47" r="3" fill="#fff"/>
+        </svg>
+        <span class="thumb-tag mono">RAG · 3 AGENTS · CITATIONS</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><h3>Industrial Maintenance Copilot</h3><span class="mono status">AI · BACKEND</span></div>
+        <p class="proj-sub"><span class="en">Agentic RAG platform for field maintenance</span><span class="ar">منصة RAG لصيانة المعدات الميدانية</span></p>
+        <p class="proj-desc"><span class="en">Technicians need answers they can trust, not confident guesses. Three agents answer from equipment manuals with citations, streamed to an Angular workspace, with dispatch behind human approval.</span><span class="ar">الفنيين محتاجين إجابات موثوقة مش تخمين. تلات وكلاء بيجاوبوا من كتالوجات المعدات مع مصادر، وبتبث لـ Angular، والإرسال مش بيحصل غير بموافقة إنسان.</span></p>
+        <div class="tags"><span>.NET 10</span><span>ASP.NET Core</span><span>PostgreSQL</span><span>pgvector</span><span>Angular</span><span>OpenAI</span><span>Ollama</span></div>
+        <div class="proj-links">
+          <a class="linkbtn solid" href="https://maintenance-copilot-demo.runasp.net/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4l-8 8M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+            <span>Live Demo</span>
+          </a>
+          <a class="linkbtn" href="https://github.com/AlmotasemBellahGlal/industrial-maintenance-copilot" target="_blank" rel="noopener"><span>GitHub</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="thumb">
+        <div class="thumb-bg"></div>
+        <svg class="art" viewBox="0 0 400 220" fill="none">
+          <g fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.28)">
+            <rect x="36" y="42" width="72" height="104" rx="6"/><rect x="120" y="42" width="72" height="104" rx="6"/>
+            <rect x="204" y="42" width="72" height="104" rx="6"/><rect x="288" y="42" width="72" height="104" rx="6"/>
+          </g>
+          <g fill="rgba(255,255,255,.55)"><rect x="36" y="132" width="72" height="14" rx="4"/><rect x="120" y="132" width="72" height="14" rx="4"/><rect x="204" y="132" width="72" height="14" rx="4"/><rect x="288" y="132" width="72" height="14" rx="4"/></g>
+          <g fill="rgba(255,255,255,.9)"><circle cx="52" cy="164" r="3"/><circle cx="136" cy="164" r="3"/><circle cx="220" cy="164" r="3"/><circle cx="304" cy="164" r="3"/></g>
+          <rect x="36" y="176" width="180" height="10" rx="5" fill="rgba(255,255,255,.25)"/>
+          <rect x="36" y="26" width="60" height="8" rx="4" fill="rgba(255,255,255,.5)"/>
+        </svg>
+        <span class="thumb-tag mono">ADMIN / USER · ROLES</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><h3>Netflix Clone</h3><span class="mono status">TEAM</span></div>
+        <p class="proj-sub"><span class="en">Streaming web application</span><span class="ar">تطبيق بث فيديو</span></p>
+        <p class="proj-desc"><span class="en">Content and users need different permissions. A full-stack streaming platform in ASP.NET MVC with role-based access for Admin and User, plus movie, series and episode management.</span><span class="ar">المحتوى والمستخدمين محتاجين صلاحيات مختلفة. منصة بث كاملة بـ ASP.NET MVC بصلاحيات Admin وUser، وإدارة أفلام ومسلسلات وحلقات.</span></p>
+        <div class="tags"><span>C#</span><span>ASP.NET MVC</span><span>EF Core</span><span>SQL Server</span><span>JavaScript</span></div>
+        <div class="proj-links">
+          <a class="linkbtn" href="https://github.com/AlmotasemBellahGlal/Netflix" target="_blank" rel="noopener"><span>GitHub</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj rv d1">
+      <div class="thumb">
+        <div class="thumb-bg"></div>
+        <svg class="art" viewBox="0 0 400 220" fill="none">
+          <rect x="36" y="30" width="328" height="26" rx="6" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.25)"/>
+          <g stroke="rgba(255,255,255,.18)"><path d="M36 82h328M36 110h328M36 138h328M36 166h328"/></g>
+          <g fill="rgba(255,255,255,.45)"><rect x="48" y="48" width="52" height="8" rx="4"/><rect x="120" y="48" width="70" height="8" rx="4"/><rect x="210" y="48" width="46" height="8" rx="4"/><rect x="276" y="48" width="64" height="8" rx="4"/></g>
+          <g fill="rgba(255,255,255,.30)"><rect x="48" y="94" width="60" height="8" rx="4"/><rect x="120" y="94" width="84" height="8" rx="4"/><rect x="48" y="122" width="48" height="8" rx="4"/><rect x="120" y="122" width="92" height="8" rx="4"/><rect x="48" y="150" width="70" height="8" rx="4"/><rect x="120" y="150" width="60" height="8" rx="4"/></g>
+          <rect x="300" y="88" width="52" height="16" rx="8" fill="rgba(255,255,255,.55)"/>
+          <rect x="300" y="116" width="52" height="16" rx="8" fill="rgba(255,255,255,.25)"/>
+          <rect x="300" y="144" width="52" height="16" rx="8" fill="rgba(255,255,255,.25)"/>
+        </svg>
+        <span class="thumb-tag mono">MVC · EF CORE · SQL SERVER</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><h3>Center Management System</h3><span class="mono status">FULL-STACK</span></div>
+        <p class="proj-sub"><span class="en">Management system for an educational center</span><span class="ar">نظام إدارة لمركز تعليمي</span></p>
+        <p class="proj-desc"><span class="en">An ASP.NET Core MVC management system with EF Core and SQL Server: records, relationships and the CRUD screens a small center actually needs.</span><span class="ar">نظام إدارة بـ ASP.NET Core MVC مع EF Core وSQL Server: سجلات وعلاقات وشاشات إدخال محتاجها أي مركز صغير.</span></p>
+        <div class="tags"><span>ASP.NET Core MVC</span><span>EF Core</span><span>SQL Server</span></div>
+        <div class="proj-links">
+          <a class="linkbtn" href="https://github.com/AlmotasemBellahGlal/Center-Management-System" target="_blank" rel="noopener"><span>GitHub</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="sechead rv"><span class="num mono">06</span><h2><span class="en">Let's talk</span><span class="ar">نتكلم</span></h2><i class="rule"></i></div>
+  <div class="contact-grid">
+    <div class="contact-left rv">
+      <p class="h3"><span class="en">Hiring for a backend role, or need someone for a .NET project?</span><span class="ar">بتوظّف Backend، أو محتاج حد لمشروع .NET؟</span></p>
+      <p class="muted"><span class="en">Giza, Egypt. The fastest way to reach me is email.</span><span class="ar">الجيزة، مصر. أسرع طريقة للوصول ليّا الإيميل.</span></p>
+      <a class="bigmail" href="mailto:almotasembellahglal@gmail.com">almotasembellahglal@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/AlmotasemBellahGlal" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/almotasem-bellah-glal/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.02-3.07-1.9-3.07-1.9 0-2.2 1.45-2.2 2.96V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <form class="cform rv d1" id="cform" novalidate>
+      <div class="frow">
+        <label><span class="mono"><span class="en">Your name</span><span class="ar">اسمك</span></span><input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label><span class="mono"><span class="en">Your email</span><span class="ar">إيميلك</span></span><input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+      </div>
+      <label><span class="mono"><span class="en">Your message</span><span class="ar">رسالتك</span></span><textarea name="message" rows="5" required placeholder="Tell me about the role or the project."></textarea></label>
+      <button class="btn solid wide" type="submit"><span class="en">Send Message</span><span class="ar">ابعت الرسالة</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg></button>
+      <p class="fnote mono" id="fnote"><span class="en">Opens your mail app with the message ready to send.</span><span class="ar">هيفتح تطبيق الإيميل والرسالة جاهزة للإرسال.</span></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="mono">© 2026 ALMOTASEM BELLAH GLAL</span>
+  <span class="mono"><span class="en">BUILT WITH HTML, CSS &amp; JAVASCRIPT</span><span class="ar">مبني بـ HTML وCSS وJavaScript</span></span>
+</footer>
+
+<script>(function(){
+  var html=document.documentElement;
+  var store={
+    get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+    set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  };
+
+  /* theme */
+  var themeBtn=document.getElementById('themeBtn');
+  var savedTheme=store.get('b-theme');
+  if(savedTheme) html.setAttribute('data-theme',savedTheme);
+  themeBtn.addEventListener('click',function(){
+    var next=html.getAttribute('data-theme')==='dark'?'light':'dark';
+    html.setAttribute('data-theme',next);store.set('b-theme',next);
+  });
+
+  /* language */
+  var langBtn=document.getElementById('langBtn');
+  var savedLang=store.get('b-lang');
+  function setLang(l){
+    html.setAttribute('lang',l);
+    html.setAttribute('dir',l==='ar'?'rtl':'ltr');
+    langBtn.textContent=l==='ar'?'EN':'AR';
+    document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(el){
+      if(!el.dataset.en){el.dataset.en=el.getAttribute('placeholder');}
+    });
+    store.set('b-lang',l);
+  }
+  if(savedLang==='ar') setLang('ar');
+  langBtn.addEventListener('click',function(){
+    setLang(html.getAttribute('lang')==='ar'?'en':'ar');
+  });
+
+  /* progress */
+  var bar=document.getElementById('bar');
+  var nav=document.getElementById('nav');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(1,window.scrollY/h):0;
+    bar.style.width=(p*100)+'%';
+    nav.classList.toggle('stuck',window.scrollY>30);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* reveal */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rv.forEach(function(el){io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+
+  /* nav active */
+  var links=Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io2.observe(s)});
+  }
+
+  /* burger */
+  var burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+  burger.addEventListener('click',function(){
+    navlinks.classList.toggle('open');burger.classList.toggle('x');
+  });
+  navlinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){navlinks.classList.remove('open');burger.classList.remove('x');}
+  });
+
+  /* cv -> print / save as pdf */
+  ['cvBtn','cvBtn2'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('click',function(e){e.preventDefault();window.print();});
+  });
+
+  /* orb parallax */
+  var orbWrap=document.querySelector('.orb-wrap');
+  if(orbWrap && window.matchMedia('(min-width:861px)').matches){
+    var hero=document.querySelector('.hero');
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      orbWrap.style.transform='translate('+(x*18).toFixed(2)+'px,'+(y*14).toFixed(2)+'px)';
+    });
+    hero.addEventListener('mouseleave',function(){orbWrap.style.transform=''});
+  }
+
+  /* contact form -> mailto */
+  var form=document.getElementById('cform'),note=document.getElementById('fnote');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var d=new FormData(form);
+      var name=(d.get('name')||'').toString().trim();
+      var email=(d.get('email')||'').toString().trim();
+      var msg=(d.get('message')||'').toString().trim();
+      if(!name||!email||!msg){
+        form.querySelectorAll('input,textarea').forEach(function(f){if(!f.value.trim())f.style.borderColor='#e0574f'});
+        return;
+      }
+      var subject='Portfolio enquiry from '+name;
+      var body=msg+'\n\n— '+name+'\n'+email;
+      window.location.href='mailto:almotasembellahglal@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      note.innerHTML='<span class="en">Your mail app should open now. If nothing happens, email me directly.</span><span class="ar">تطبيق الإيميل هيفتح الآن. لو مفيش حاجة حصلت، ابعتلي على الإيميل مباشرة.</span>';
+    });
+  }
+})();
+</script>
+</body>
+</html>
