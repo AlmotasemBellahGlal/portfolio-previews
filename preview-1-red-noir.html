@@ -142,10 +142,12 @@ body.hovering .cursor-ring{width:58px;height:58px;background:rgba(232,39,29,.12)
 
 /* lanyard badge */
 .badge-stage{position:relative;display:grid;place-items:center;min-height:520px;perspective:1200px}
-.badge-3d{position:relative;transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform;animation:swing 7s ease-in-out infinite}
+.badge-3d{position:relative;transform-style:preserve-3d;transform-origin:top center;will-change:transform;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.badge-3d.dragging{cursor:grabbing}
+.badge-3d img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 @keyframes swing{0%,100%{rotate:0deg}25%{rotate:1.6deg}75%{rotate:-1.6deg}}
 .strap{position:absolute;left:50%;top:-120px;translate:-50% 0;width:26px;height:150px;background:linear-gradient(180deg,#1a171c,#2a252c 40%,#151216);
-  border:1px solid rgba(255,255,255,.07);border-radius:4px 4px 2px 2px;transform:rotate(var(--sw,0deg));transform-origin:top center}
+  border:1px solid rgba(255,255,255,.07);border-radius:4px 4px 2px 2px;transform-origin:top center;transform:translateX(-50%);pointer-events:none;will-change:transform,height}
 .strap::after{content:"ALMOTASEM";position:absolute;left:50%;top:44px;translate:-50% 0;writing-mode:vertical-rl;font:700 9px/1 var(--mono);letter-spacing:.32em;color:rgba(255,255,255,.35)}
 .clip{position:absolute;left:50%;top:16px;translate:-50% 0;width:34px;height:12px;border-radius:3px;background:linear-gradient(180deg,#4b454c,#231f26);box-shadow:0 2px 6px rgba(0,0,0,.6);z-index:3}
 .badge{position:relative;width:320px;border-radius:22px;padding:18px;background:linear-gradient(165deg,#17141a,#0b090d 60%);
@@ -497,8 +499,8 @@ html[lang="ar"] .en{display:none !important}
   </div>
 
   <div class="badge-stage" id="badgeStage">
+    <div class="strap" id="strap" aria-hidden="true"></div>
     <div class="badge-3d" id="badge">
-      <div class="strap"></div>
       <div class="clip"></div>
       <div class="badge">
         <div class="badge-top"><span>.NET / BACKEND</span><i></i></div>
@@ -990,23 +992,88 @@ html[lang="ar"] .en{display:none !important}
     });
   });
 
-  /* ---------- badge tilt ---------- */
-  var stage = $("#badgeStage"), badge = $("#badge");
-  if (stage && badge && !reduce) {
-    var targetX = 0, targetY = 0, curX = 0, curY = 0;
-    stage.addEventListener("mousemove", function (e) {
-      var r = stage.getBoundingClientRect();
-      targetY = ((e.clientX - r.left) / r.width - 0.5) * 22;
-      targetX = -((e.clientY - r.top) / r.height - 0.5) * 18;
+  /* ---------- lanyard: drag the badge, elastic rope physics ---------- */
+  (function lanyard() {
+    var stage = $("#badgeStage"), mover = $("#badge"), rope = $("#strap");
+    if (!stage || !mover || !rope || reduce) return;
+
+    var A = { x: 0, y: 0 }, R = { x: 0, y: 0 };   // anchor, rest clip point
+    var C = { x: 0, y: 0 }, V = { x: 0, y: 0 };   // clip point, velocity
+    var L = 120, ang = 0, dragging = false, grab = { x: 0, y: 0 }, last = 0, t = 0, seeded = false;
+
+    function measure() {
+      rope.style.transform = "translateX(-50%)";
+      rope.style.height = "";
+      mover.style.transform = "none";
+      var sr = stage.getBoundingClientRect(), mr = mover.getBoundingClientRect(), rr = rope.getBoundingClientRect();
+      var left = mr.left - sr.left, top = mr.top - sr.top;
+      R.x = left + mr.width / 2; R.y = top;
+      L = Math.max(70, R.y - (rr.top - sr.top));
+      A.x = R.x; A.y = R.y - L;
+      if (!seeded) { C.x = R.x; C.y = R.y; seeded = true; }
+    }
+
+    function paint() {
+      mover.style.transform = "translate3d(" + (C.x - R.x).toFixed(2) + "px," + (C.y - R.y).toFixed(2) + "px,0) rotate(" + ang.toFixed(4) + "rad)";
+      var dx = C.x - A.x, dy = C.y - A.y, len = Math.sqrt(dx * dx + dy * dy);
+      rope.style.left = A.x.toFixed(1) + "px";
+      rope.style.top = A.y.toFixed(1) + "px";
+      rope.style.height = Math.max(24, len).toFixed(1) + "px";
+      rope.style.transform = "translateX(-50%) rotate(" + Math.atan2(-dx, dy).toFixed(4) + "rad)";
+    }
+
+    function step(now) {
+      var dt = last ? Math.min(0.033, (now - last) / 1000) : 0.016;
+      last = now; t += dt;
+      if (!dragging) {
+        var dx = C.x - A.x, dy = C.y - A.y, r = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        var ax = Math.sin(t * 1.05) * 22, ay = 2600;          // breeze + gravity
+        if (r > L) {                                          // taut elastic rope
+          var nx = dx / r, ny = dy / r, over = r - L;
+          var pull = -190 * over - 16 * (V.x * nx + V.y * ny);
+          ax += nx * pull; ay += ny * pull;
+        }
+        V.x += ax * dt; V.y += ay * dt;
+        var dmp = Math.exp(-1.25 * dt);
+        V.x *= dmp; V.y *= dmp;
+        C.x += V.x * dt; C.y += V.y * dt;
+      }
+      var raw = Math.atan2(-(C.x - A.x), Math.max(40, C.y - A.y));
+      var target = raw * (dragging ? 0.4 : 1);
+      ang += (target - ang) * Math.min(1, dt * 14);
+      paint();
+      requestAnimationFrame(step);
+    }
+
+    function pt(e) { var sr = stage.getBoundingClientRect(); return { x: e.clientX - sr.left, y: e.clientY - sr.top }; }
+
+    mover.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      dragging = true; mover.classList.add("dragging");
+      var p = pt(e);
+      grab.x = C.x - p.x; grab.y = C.y - p.y;
+      V.x = V.y = 0; last = 0;
+      try { mover.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
     });
-    stage.addEventListener("mouseleave", function () { targetX = 0; targetY = 0; });
-    (function tilt() {
-      curX += (targetX - curX) * 0.08;
-      curY += (targetY - curY) * 0.08;
-      badge.style.transform = "rotateX(" + curX.toFixed(2) + "deg) rotateY(" + curY.toFixed(2) + "deg)";
-      requestAnimationFrame(tilt);
-    })();
-  }
+    mover.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var p = pt(e), nx = p.x + grab.x, ny = p.y + grab.y;
+      var vx = (nx - C.x) * 55, vy = (ny - C.y) * 55, sp = Math.sqrt(vx * vx + vy * vy);
+      if (sp > 2600) { vx = vx / sp * 2600; vy = vy / sp * 2600; }
+      V.x = vx; V.y = vy;
+      C.x = nx; C.y = ny;
+      e.preventDefault();
+    });
+    function release() { if (!dragging) return; dragging = false; mover.classList.remove("dragging"); }
+    mover.addEventListener("pointerup", release);
+    mover.addEventListener("pointercancel", release);
+    mover.addEventListener("lostpointercapture", release);
+    window.addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    measure(); paint(); requestAnimationFrame(step);
+  })();
 
   /* ---------- reveals ---------- */
   var revs = $$(".reveal");
@@ -1090,4 +1157,4 @@ html[lang="ar"] .en{display:none !important}
 })();
 </script>
 </body>
-        </html>
+          </html>
