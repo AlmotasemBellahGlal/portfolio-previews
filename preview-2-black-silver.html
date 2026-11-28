@@ -113,39 +113,23 @@ html[data-theme="light"] .btn.solid:hover{box-shadow:0 14px 30px rgba(0,0,0,.16)
   border:1px solid var(--line-soft);border-radius:8px;padding:7px 11px;background:var(--card);transition:.3s}
 .chips span:hover{color:var(--fg);border-color:var(--line);transform:translateY(-2px)}
 
-/* ORB */
+/* ROBOT */
 .hero-right{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .orb-wrap{position:relative;width:min(430px,86%);aspect-ratio:1;display:grid;place-items:center}
 .orb-glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.20),rgba(255,255,255,.04) 45%,transparent 70%);filter:blur(14px);animation:breathe 6s ease-in-out infinite}
 html[data-theme="light"] .orb-glow{background:radial-gradient(circle,rgba(0,0,0,.14),rgba(0,0,0,.04) 45%,transparent 70%)}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
-.orb{position:relative;width:74%;aspect-ratio:1;transform-style:preserve-3d;perspective:900px;animation:orbFloat 9s ease-in-out infinite}
-@keyframes orbFloat{0%,100%{transform:translateY(-8px) rotate(-2deg)}50%{transform:translateY(10px) rotate(2deg)}}
-.ring{position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 20deg,#ffffff,#9a9a9a 18%,#2a2a2a 32%,#f2f2f2 48%,#7d7d7d 62%,#1c1c1c 78%,#ffffff 100%);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
-  mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
-  filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
-html[data-theme="light"] .ring{background:conic-gradient(from 20deg,#3a3a3a,#b9b9b9 18%,#f7f7f7 32%,#565656 48%,#cfcfcf 62%,#8a8a8a 78%,#2b2b2b 100%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
-.r1{transform:rotateX(74deg) rotateZ(0deg);animation:spinA 14s linear infinite}
-.r2{transform:rotateY(72deg) rotateZ(10deg);animation:spinB 18s linear infinite}
-.r3{inset:12%;transform:rotateX(30deg) rotateY(46deg);animation:spinC 11s linear infinite;opacity:.9}
-@keyframes spinA{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
-@keyframes spinB{from{transform:rotateY(72deg) rotateZ(10deg)}to{transform:rotateY(72deg) rotateZ(370deg)}}
-@keyframes spinC{from{transform:rotateX(30deg) rotateY(46deg) rotateZ(0)}to{transform:rotateX(30deg) rotateY(46deg) rotateZ(-360deg)}}
-.sphere{position:absolute;inset:26%;border-radius:50%;
-  background:radial-gradient(circle at 32% 26%,#ffffff 0%,#e9e9e9 12%,#b4b4b4 32%,#6a6a6a 52%,#2a2a2a 74%,#0b0b0b 100%);
-  box-shadow:inset -12px -18px 40px rgba(0,0,0,.75),0 26px 60px rgba(0,0,0,.55)}
-html[data-theme="light"] .sphere{background:radial-gradient(circle at 32% 26%,#ffffff 0%,#f0f0f0 14%,#c9c9c9 34%,#8f8f8f 56%,#5b5b5b 76%,#2f2f2f 100%);box-shadow:inset -12px -18px 40px rgba(0,0,0,.35),0 22px 44px rgba(0,0,0,.2)}
-.spec{position:absolute;inset:26%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.95),rgba(255,255,255,.18) 22%,transparent 42%);
-  animation:specMove 7s ease-in-out infinite}
-@keyframes specMove{0%,100%{opacity:.85;transform:translate(-2%,-2%)}50%{opacity:1;transform:translate(3%,3%)}}
-.orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--fg);opacity:.65}
-.o1{animation:orbit1 12s linear infinite}
-.o2{width:5px;height:5px;animation:orbit2 16s linear infinite reverse;opacity:.4}
-@keyframes orbit1{from{transform:rotate(0) translateX(150px) rotate(0)}to{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
-@keyframes orbit2{from{transform:rotate(0) translateX(120px) rotate(0)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+.robot-float{position:relative;width:84%;display:grid;place-items:center;animation:robotFloat 8s ease-in-out infinite;will-change:transform}
+@keyframes robotFloat{0%,100%{transform:translateY(-9px)}50%{transform:translateY(9px)}}
+.robot{width:100%;transform-style:preserve-3d;will-change:transform}
+.robot svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 30px 46px rgba(0,0,0,.62))}
+html[data-theme="light"] .robot svg{filter:drop-shadow(0 24px 36px rgba(0,0,0,.18))}
+.robot .eye{transform-box:fill-box;transform-origin:center;animation:blink 6.4s infinite}
+.robot .eye+.eye{animation-delay:.08s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.06)}}
+.robot .pupil{will-change:transform}
+.robot .antenna-dot{animation:antenna 3.6s ease-in-out infinite}
+@keyframes antenna{0%,100%{opacity:.45}50%{opacity:1}}
 .orb-shadow{position:absolute;bottom:2%;width:46%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(9px)}
 html[data-theme="light"] .orb-shadow{background:radial-gradient(ellipse,rgba(0,0,0,.22),transparent 70%)}
 .orb-tag{color:var(--dim);font-size:10px}
@@ -274,7 +258,7 @@ html[dir="rtl"] .thumb-tag{left:auto;right:14px}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.orb,.ring,.spec,.marquee-track,.orbit-dot,.orb-glow{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.robot-float,.robot .eye,.robot .antenna-dot,.marquee-track,.orb-glow{animation:none!important}}
 
 /* RESPONSIVE */
 @media (max-width:1080px){
@@ -367,15 +351,60 @@ html[dir="rtl"] .thumb-tag{left:auto;right:14px}
     <div class="hero-right rv d2">
       <div class="orb-wrap">
         <div class="orb-glow"></div>
-        <div class="orb">
-          <div class="ring r1"></div>
-          <div class="ring r2"></div>
-          <div class="ring r3"></div>
-          <div class="sphere"></div>
-          <div class="spec"></div>
+        <div class="robot-float">
+          <div class="robot" id="robot">
+            <svg viewBox="0 0 260 260" role="img" aria-label="Robot whose eyes follow the pointer">
+              <defs>
+                <linearGradient id="rHead" x1="0" y1="0" x2=".35" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".26" stop-color="#dedede"/>
+                  <stop offset=".54" stop-color="#9c9c9c"/><stop offset=".76" stop-color="#eaeaea"/>
+                  <stop offset="1" stop-color="#8b8b8b"/>
+                </linearGradient>
+                <linearGradient id="rFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#141414"/><stop offset="1" stop-color="#282828"/>
+                </linearGradient>
+                <radialGradient id="rEye" cx=".36" cy=".32" r=".78">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e4e4e4"/>
+                  <stop offset="1" stop-color="#8a8a8a"/>
+                </radialGradient>
+                <linearGradient id="rShine" x1="0" y1="0" x2=".7" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+                  <stop offset=".55" stop-color="#ffffff" stop-opacity=".08"/>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="130" y1="42" x2="130" y2="58" stroke="#a8a8a8" stroke-width="5" stroke-linecap="round"/>
+              <circle class="antenna-dot" cx="130" cy="33" r="7" fill="#ffffff"/>
+              <rect x="22" y="112" width="16" height="48" rx="8" fill="#c2c2c2"/>
+              <rect x="222" y="112" width="16" height="48" rx="8" fill="#c2c2c2"/>
+              <rect x="40" y="56" width="180" height="156" rx="48" fill="url(#rHead)" stroke="rgba(0,0,0,.22)"/>
+              <rect x="60" y="86" width="140" height="98" rx="34" fill="url(#rFace)"/>
+              <g class="eye">
+                <ellipse cx="102" cy="130" rx="24" ry="22" fill="#0a0a0a"/>
+                <ellipse cx="102" cy="130" rx="24" ry="22" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/>
+                <g class="pupil">
+                  <circle cx="102" cy="130" r="13.5" fill="url(#rEye)"/>
+                  <circle cx="102" cy="130" r="5.5" fill="#0d0d0d"/>
+                  <circle cx="100" cy="127.6" r="1.9" fill="#ffffff" opacity=".95"/>
+                </g>
+              </g>
+              <g class="eye">
+                <ellipse cx="158" cy="130" rx="24" ry="22" fill="#0a0a0a"/>
+                <ellipse cx="158" cy="130" rx="24" ry="22" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/>
+                <g class="pupil">
+                  <circle cx="158" cy="130" r="13.5" fill="url(#rEye)"/>
+                  <circle cx="158" cy="130" r="5.5" fill="#0d0d0d"/>
+                  <circle cx="156" cy="127.6" r="1.9" fill="#ffffff" opacity=".95"/>
+                </g>
+              </g>
+              <g fill="#4d4d4d">
+                <rect x="112" y="160" width="36" height="5" rx="2.5"/>
+                <rect x="119" y="171" width="22" height="4" rx="2"/>
+              </g>
+              <path d="M58 76 q72 -26 144 0" fill="none" stroke="url(#rShine)" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </div>
         </div>
-        <div class="orbit-dot o1"></div>
-        <div class="orbit-dot o2"></div>
         <div class="orb-shadow"></div>
       </div>
       <div class="orb-tag mono">CLEAN ARCHITECTURE <span>·</span> 4 LAYERS</div>
@@ -728,16 +757,37 @@ html[dir="rtl"] .thumb-tag{left:auto;right:14px}
     if(el) el.addEventListener('click',function(e){e.preventDefault();window.print();});
   });
 
-  /* orb parallax */
-  var orbWrap=document.querySelector('.orb-wrap');
-  if(orbWrap && window.matchMedia('(min-width:861px)').matches){
-    var hero=document.querySelector('.hero');
-    hero.addEventListener('mousemove',function(e){
-      var r=hero.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      orbWrap.style.transform='translate('+(x*18).toFixed(2)+'px,'+(y*14).toFixed(2)+'px)';
-    });
-    hero.addEventListener('mouseleave',function(){orbWrap.style.transform=''});
+  /* robot: eyes follow the pointer */
+  var robot=document.getElementById('robot');
+  if(robot){
+    var pupils=robot.querySelectorAll('.pupil');
+    var gazeX=null, gazeY=null, lastMove=0, curRX=0, curRY=0;
+    var heroEl=document.querySelector('.hero');
+    if(heroEl){
+      heroEl.addEventListener('mousemove',function(e){
+        gazeX=e.clientX; gazeY=e.clientY; lastMove=performance.now();
+      },{passive:true});
+      heroEl.addEventListener('mouseleave',function(){gazeX=null;gazeY=null;lastMove=0;});
+    }
+    (function look(){
+      var now=performance.now();
+      var holder=robot.parentNode.getBoundingClientRect();
+      if(gazeX===null||now-lastMove>2800){
+        var t=now/1000;
+        gazeX=holder.left+holder.width/2+Math.sin(t*0.52)*holder.width*0.9;
+        gazeY=holder.top+holder.height/2+Math.sin(t*0.31+1)*holder.height*0.5;
+      }
+      var ox=gazeX-(holder.left+holder.width/2), oy=gazeY-(holder.top+holder.height/2);
+      var d=Math.sqrt(ox*ox+oy*oy)||1, mag=Math.min(1,d/300);
+      var px=ox/d*9*mag, py=oy/d*6.5*mag;
+      for(var i=0;i<pupils.length;i++){
+        pupils[i].style.transform='translate('+px.toFixed(2)+'px,'+py.toFixed(2)+'px)';
+      }
+      curRX+=(-(oy/Math.max(260,holder.height))*5-curRX)*0.1;
+      curRY+=((ox/Math.max(260,holder.width))*7-curRY)*0.1;
+      robot.style.transform='perspective(1000px) rotateX('+curRX.toFixed(2)+'deg) rotateY('+curRY.toFixed(2)+'deg)';
+      requestAnimationFrame(look);
+    })();
   }
 
   /* contact form -> mailto */
